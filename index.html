@@ -348,19 +348,27 @@ html.embed .device { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .08), 0 14p
 @keyframes sp-twinkle { to { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .splash::before, .splash * { animation: none !important; } }
 
-/* ── 행사 지도: 전체 화면 위성 지도 + 아래 목록 시트 ── */
+/* ── 행사 지도: 전체 화면 지도(기본은 밝은 일반 지도, [위성]으로 전환) + 아래 목록 시트 ── */
 .tabs button { font-size: 10.5px; }
 .tabs .ic { width: 44px; }
 .app.ev-mode .bar { display: none; }
 .app.ev-mode::after { display: none; }
-.evstage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1b2620; }
+.evstage { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #E9EEEA; }
+.evstage.sky { background: #1b2620; }
 .evstage[hidden] { display: none; }
 #evMap { position: absolute; inset: 0; }
-.ev-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 24px 45%; text-align: center; color: #e8efeb; font-size: 13.5px; line-height: 1.6; background: linear-gradient(160deg, #1f3a31, #142520); }
+.ev-fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 24px 45%; text-align: center; color: #3B4642; font-size: 13.5px; line-height: 1.6; background: linear-gradient(160deg, #EEF3EF, #E0E8E3); }
 .ev-fallback[hidden] { display: none; }
-.ev-top { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top, 0px)) 0 14px; display: grid; gap: 8px; background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)); pointer-events: none; }
+.ev-top { position: absolute; z-index: 4; left: 0; right: 0; top: 0; padding: calc(10px + env(safe-area-inset-top, 0px)) 0 14px; display: grid; gap: 8px; background: linear-gradient(rgba(255, 255, 255, .7), rgba(255, 255, 255, 0)); pointer-events: none; }
+.evstage.sky .ev-top { background: linear-gradient(rgba(0, 0, 0, .45), rgba(0, 0, 0, 0)); }
 .ev-top > * { pointer-events: auto; }
-.ev-title { margin-left: 14px; justify-self: start; padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .94); font-size: 13px; font-weight: 800; color: #1E2925; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.ev-top > .ev-bar { pointer-events: none; }
+.ev-bar > * { pointer-events: auto; }
+.ev-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 0 14px; }
+.ev-title { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, .94); font-size: 13px; font-weight: 800; color: #1E2925; box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.ev-type { display: inline-flex; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .94); box-shadow: 0 2px 10px rgba(0, 0, 0, .25); }
+.ev-type button { border: 0; background: none; padding: 4px 11px; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 800; color: #5C6763; cursor: pointer; }
+.ev-type button[aria-pressed="true"] { background: #1E2925; color: #fff; }
 .ev-top .chips { margin: 0; padding: 0 14px 2px; }
 .ev-top .chip { background: rgba(255, 255, 255, .92); border-color: transparent; color: #1E2925; box-shadow: 0 2px 8px rgba(0, 0, 0, .22); }
 .ev-top .chip[aria-pressed="true"] { background: var(--accent); color: #fff; }
@@ -368,7 +376,7 @@ html.embed .device { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .08), 0 14p
 .ev-pin { display: grid; justify-items: center; }
 .ev-pin b { background: var(--live); color: #fff; font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); }
 .ev-pin::after { content: ""; width: 0; height: 0; border: 6px solid transparent; border-top-color: var(--live); }
-.ev-m { min-width: 26px; height: 26px; padding: 0 5px; border-radius: 999px; background: var(--tag, #FFE7A8); border: 2.5px solid #fff; color: #3A2A10; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; cursor: pointer; box-shadow: 0 2px 6px rgba(0, 0, 0, .4); transition: transform .15s ease; }
+.ev-m { min-width: 26px; height: 26px; padding: 0 5px; border-radius: 999px; background: var(--tag, #FFE7A8); border: 2.5px solid #fff; color: #3A2A10; font-size: 11.5px; font-weight: 800; display: grid; place-items: center; cursor: pointer; box-shadow: 0 0 0 1px rgba(0, 0, 0, .2), 0 2px 6px rgba(0, 0, 0, .35); transition: transform .15s ease; }
 .ev-m.on { border-color: var(--live); transform: scale(1.3); }
 .ev-label { padding-bottom: 22px; }
 .ev-label .bub { position: relative; display: grid; max-width: 210px; padding: 6px 11px; border-radius: 14px; background: #fff; color: #1E2925; box-shadow: 0 4px 14px rgba(0, 0, 0, .35); cursor: pointer; }
@@ -643,12 +651,15 @@ html.embed .device { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .08), 0 14p
         </section>
       </div>
 
-      <!-- 행사: 전체 화면 위성 지도 + 아래 목록 시트 (행사 탭에서만 보임) -->
+      <!-- 행사: 전체 화면 지도(일반·위성) + 아래 목록 시트 (행사 탭에서만 보임) -->
       <div class="evstage" id="evStage" hidden aria-label="행사 지도">
-        <div id="evMap" aria-label="축제장 위성 지도"></div>
+        <div id="evMap" aria-label="축제장 지도"></div>
         <div class="ev-fallback" id="evFallback" hidden></div>
         <div class="ev-top">
-          <span class="ev-title">🛰️ 행사 지도</span>
+          <div class="ev-bar">
+            <span class="ev-title">🗺️ 행사 지도</span>
+            <div class="ev-type" id="evType" role="group" aria-label="지도 종류"><button type="button" data-t="map" aria-pressed="true">지도</button><button type="button" data-t="sky" aria-pressed="false">위성</button></div>
+          </div>
           <div class="chips" id="evChips" role="group" aria-label="축제 고르기"></div>
         </div>
         <div class="ev-sheet" id="evSheet" data-state="peek">
@@ -969,7 +980,7 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
       <div class="dbody">
         <div class="dhead"><div class="pills">${pill(f)}<span class="pill">${esc(f.edition)}</span>${f.tentative ? '<span class="pill tent">예정 일정</span>' : ''}</div><h1>${esc(f.name)}</h1></div>
         <dl class="facts" style="margin:0">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        <button class="btn btn-ghost" type="button" data-evmap>🛰️ 위성 지도로 축제장·가맹점 보기</button>
+        <button class="btn btn-ghost" type="button" data-evmap>🗺️ 지도로 축제장·가맹점 보기</button>
         ${f.tentative ? '<div class="hint">아직 기사나 공식 발표 전이라, 주최 측이 한국관광공사에 등록한 일정이에요. 가기 전에 꼭 확인해 주세요.</div>' : ''}
         <div class="sec"><div class="sec-h"><h2>프로그램</h2></div><ul class="prog">${f.programs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
         ${inside.length ? `<div class="perk"><b class="t">축제장 안에서 바로 쓰는 도민증 혜택 ${inside.length}곳</b><ul>${inside.slice(0, 4).map((x) => `<li><b>${esc(x.m.name.replace(/\s*\(.*?\)\s*/g, ' ').trim())}</b> <span>· ${esc(x.m.benefit[0] || '')}</span></li>`).join('')}</ul></div>` : ''}
@@ -1006,18 +1017,19 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
   // ══════════════════════════════════════════════════════════
-  // 행사 지도 — 전체 화면 위성 지도 + 아래 목록 시트 (카카오맵 스카이뷰)
+  // 행사 지도 — 전체 화면 지도 + 아래 목록 시트 (카카오맵: 기본은 밝은 일반 지도, [위성]을 누르면 스카이뷰)
   //   위: 축제 고르기 칩 / 지도: 축제장 핀 + 분야 색 번호 / 아래: 끌어서 높이를 바꾸는 목록
   //   번호를 누르면 이름 말풍선 + 목록에서 그 가게 표시, '상세' 를 누르면 가맹점 상세
   // ══════════════════════════════════════════════════════════
   // 카카오 지도 JavaScript 키 (카카오 디벨로퍼스 JNU_GAME 앱). 이 키에 등록된 주소
-  // (https://jmin-22-d.github.io)에서만 지도가 떠요. 다른 주소에서 열면 위성 지도 자리에
+  // (https://jmin-22-d.github.io)에서만 지도가 떠요. 다른 주소에서 열면 지도 자리에
   // 안내가 나오고, 아래 목록은 그대로 쓸 수 있어요.
   const KAKAO_KEY = '4619836e29156b1dc538cdae75e71148';
   const EV_MAP_KM = 3;      // 지도에 번호로 찍는 범위 (축제장에서 직선 3km 안, 위치가 확인된 가게만)
   const app = $('#app'), evStage = $('#evStage'), evSheet = $('#evSheet');
   let evId = null, evCat = '', evCur = [], evSel = null;
   let kmap = null, kmapState = 'idle', evMarks = [], evVenue = null, evLabel = null;
+  let evSky = (() => { try { return localStorage.getItem('jbon-maptype') === 'sky'; } catch (e) { return false; } })();
   const catOf = (m) => U.CATS[m.cat] || U.CATS.shop;
 
   // 진행 중·다가오는 축제를 앞에, 지난 축제는 최근 것부터 뒤에
@@ -1123,7 +1135,7 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     kmapState = 'failed';
     const fb = $('#evFallback');
     fb.hidden = false;
-    fb.innerHTML = '위성 지도를 불러오지 못했어요.<br>인터넷 연결을 확인하거나, 아래 목록에서 가게를 골라 보세요.';
+    fb.innerHTML = '지도를 불러오지 못했어요.<br>인터넷 연결을 확인하거나, 아래 목록에서 가게를 골라 보세요.';
   }
   function drawEvMap() {
     if (tab !== 'event') return;                 // 숨은 화면에서는 지도 크기를 잴 수 없어요
@@ -1132,7 +1144,7 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     const f = byId[evId], km = kakao.maps;
     const center = new km.LatLng(f.lat, f.lng);
     if (!kmap) {
-      kmap = new km.Map($('#evMap'), { center, level: 4, mapTypeId: km.MapTypeId.HYBRID });
+      kmap = new km.Map($('#evMap'), { center, level: 4, mapTypeId: evSky ? km.MapTypeId.HYBRID : km.MapTypeId.ROADMAP });
       kmap.addControl(new km.ZoomControl(), km.ControlPosition.RIGHT);
       km.event.addListener(kmap, 'click', () => selectMerchant(null));
     } else kmap.relayout();
@@ -1164,10 +1176,19 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
       n++;
     });
     // 아래 목록 시트와 위쪽 칩에 가리지 않게 여백을 두고 맞춰요
-    if (n) { kmap.setBounds(bounds, 110, 50, sheetOffset() + 20, 40); if (kmap.getLevel() < 3) kmap.setLevel(3); }
+    if (n) { kmap.setBounds(bounds, 130, 50, sheetOffset() + 20, 40); if (kmap.getLevel() < 3) kmap.setLevel(3); }
     else { kmap.setLevel(4); panVisible(center); }
     filterMarks();
   }
+  // 지도 종류: 위성은 눈이 피로할 수 있어서 기본은 일반 지도. 고른 것은 이 기기에 기억해요
+  function setMapType(sky) {
+    evSky = sky;
+    try { localStorage.setItem('jbon-maptype', sky ? 'sky' : 'map'); } catch (e) { /* 저장 못 해도 지금 화면엔 적용 */ }
+    $('#evType').querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.t === 'sky') === sky)));
+    evStage.classList.toggle('sky', sky);
+    if (kmap) kmap.setMapTypeId(sky ? kakao.maps.MapTypeId.HYBRID : kakao.maps.MapTypeId.ROADMAP);
+  }
+  $('#evType').addEventListener('click', (e) => { const b = e.target.closest('[data-t]'); if (b) setMapType(b.dataset.t === 'sky'); });
   function filterMarks() {
     evMarks.forEach((o) => o.setMap(!evCat || o._cat === evCat ? kmap : null));
   }
@@ -1412,6 +1433,7 @@ if (new URLSearchParams(location.search).has('embed')) document.documentElement.
     if (next === 'stamp') renderStamps();
   };
   renderStamps();
+  setMapType(evSky);
 
   // 주소 끝에 #map, #cal, #event, #stamp, #shop, #card 를 붙이면 그 탭으로 열림 (탭 바로가기 공유용)
   const start = location.hash.slice(1);
